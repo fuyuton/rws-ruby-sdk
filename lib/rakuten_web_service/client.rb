@@ -22,7 +22,6 @@ module RakutenWebService
       params = RakutenWebService.configuration.generate_parameters(params)
       response = request(url.path, params)
       body = JSON.parse(response.body)
-      p body
       unless response.is_a?(Net::HTTPSuccess)
         raise RakutenWebService::Error.for(response)
       end
