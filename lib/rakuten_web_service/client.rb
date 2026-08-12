@@ -22,6 +22,7 @@ module RakutenWebService
       params = RakutenWebService.configuration.generate_parameters(params)
       response = request(url.path, params)
       body = JSON.parse(response.body)
+      p body
       unless response.is_a?(Net::HTTPSuccess)
         raise RakutenWebService::Error.for(response)
       end
@@ -37,15 +38,25 @@ module RakutenWebService
       if RakutenWebService.configuration.debug_mode?
         http.set_debug_output($stderr)
       end
+      headers = { 
+        "Referer": params['referer'],
+        "Origin": params['origin'],
+        'User-Agent' => USER_AGENT ,
+      }
+      params.delete('referer') { |key|
+        raise 'referer not defined'
+      }
+      params.delete('origin') { |key|
+        raise 'referer not defined' 
+      }
       path = "#{path}?#{URI.encode_www_form(params)}"
-      header = { 'User-Agent' => USER_AGENT }
       if RakutenWebService.configuration.access_key
         case RakutenWebService.configuration.access_key_transport
         when :access_key_header
           header['accessKey'] = RakutenWebService.configuration.access_key
         end
       end
-      http.get(path, header)
+      http.get(path, headers)
     end
   end
 end
