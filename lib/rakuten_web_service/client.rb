@@ -52,7 +52,7 @@ module RakutenWebService
       if RakutenWebService.configuration.access_key
         case RakutenWebService.configuration.access_key_transport
         when :access_key_header
-          header['accessKey'] = RakutenWebService.configuration.access_key
+          headers['accessKey'] = RakutenWebService.configuration.access_key
         end
       end
       http.get(path, headers)
