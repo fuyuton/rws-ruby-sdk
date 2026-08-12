@@ -25,7 +25,7 @@ module RakutenWebService
 
     def default_parameters
       raise 'Application ID and access key are not defined' unless has_required_options?
-      params = { application_id: application_id, affiliate_id: affiliate_id, format_version: '2', referer: referer, origin: origin }}
+      params = { application_id: application_id, affiliate_id: affiliate_id, format_version: '2', referer: referer, origin: origin }
       if access_key_transport == :query
         params[:access_key] = access_key
       end
